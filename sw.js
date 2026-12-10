@@ -1,5 +1,5 @@
 // Pıtpo Etkinlikleri — bir kez açılınca internetsiz çalışır. Sürüm, uygulama.py tarafından yazılır.
-const AD = 'pitpo-c6c31b8e6c';
+const AD = 'pitpo-6d811ce8e1';
 const TEMEL = ['./', 'manifest.webmanifest', 'ikon-192.png', 'ikon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(AD).then(c => c.addAll(TEMEL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('pitpo-') && x !== AD).map(x => caches.delete(x)))).then(() => self.clients.claim())));
